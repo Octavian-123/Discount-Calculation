@@ -1,0 +1,43 @@
+def inputFinalPrice():
+    purchase_amount = float(input("Purchase amount: £"))
+    return purchase_amount
+
+def calculateDiscounts(purchase_amount):
+    discount = 0.2 * purchase_amount
+
+    reduction = 15
+
+    small_reduction = 5
+
+    if purchase_amount >= 130:
+
+        final_amount = purchase_amount - discount - reduction - small_reduction
+
+        print("Congratulations! You have a 20% discount AND 20 pounds off!")
+        print(f"Final amount: £{final_amount:.2f}")
+        
+    elif(purchase_amount >= 100):
+
+        final_amount = purchase_amount - reduction
+
+        print("You get £15 pounds off!")
+        print(f"Final amount: £{final_amount:.2f}")
+
+    elif(purchase_amount >= 80):
+
+        final_amount = purchase_amount - small_reduction
+
+        print("You get £5 pounds off!")
+        print(f"Final amount: £{final_amount:.2f}")
+
+    else:
+        print("Sorry, no discount applies to this purchase.")
+        print(f"Fianl amount: £{purchase_amount:.2f}")
+    
+def main():
+    purchase_amount = inputFinalPrice()
+    calculateDiscounts(purchase_amount) 
+
+if (__name__ == "__main__"):
+
+    main()
